@@ -1,0 +1,153 @@
+<!-- Name: Gustavo Miranda -->
+<!-- StudentID: 101488574 -->
+
+<section class="mission-page-shell">
+  <section class="page-intro-shell">
+    <h2>SpaceX Mission Launch List</h2>
+    <p>
+      Browse launches, filter by year, and open a mission details page for more
+      information.
+    </p>
+  </section>
+
+  <div class="mission-layout-shell">
+    <aside class="mission-sidebar-shell">
+      <mat-card class="search-card-shell">
+        <p class="panel-kicker">Search</p>
+        <h3>Find a mission quickly</h3>
+
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Mission keyword</mat-label>
+          <input
+            matInput
+            type="text"
+            name="missionKeyword"
+            [(ngModel)]="typedMissionSearch"
+            (ngModelChange)="updateMissionSearch($event)"
+            placeholder="Falcon, Dragon, 2015..."
+          />
+        </mat-form-field>
+      </mat-card>
+
+      <app-missionfilter
+        [yearOptions]="launchYearChoices()"
+        [activeYear]="selectedLaunchYear()"
+        (yearSelected)="applyYearFilter($event)"
+      ></app-missionfilter>
+    </aside>
+
+    <section class="mission-results-shell">
+      @if (busyState()) {
+        <div class="state-panel-shell">
+          <mat-spinner diameter="54"></mat-spinner>
+          <p>Loading SpaceX missions...</p>
+        </div>
+      } @else if (pageIssue()) {
+        <mat-card class="state-panel-shell error-panel-shell">
+          <h3>Data unavailable</h3>
+          <p>{{ pageIssue() }}</p>
+        </mat-card>
+      } @else if (visibleMissionCards().length === 0) {
+        <mat-card class="state-panel-shell empty-panel-shell">
+          <h3>No missions matched your filters</h3>
+          <p>Try another year or a different mission keyword.</p>
+        </mat-card>
+      } @else {
+        <div class="summary-strip-shell">
+          <span>{{ visibleMissionCards().length }} missions shown</span>
+          <span>
+            Year:
+            {{ selectedLaunchYear() === 'all' ? 'All launches' : selectedLaunchYear() }}
+          </span>
+          <span>
+            Search:
+            {{ typedMissionSearch ? typedMissionSearch : 'No keyword' }}
+          </span>
+        </div>
+
+        <div class="mission-list-shell">
+          @for (missionCard of visibleMissionCards(); track missionCard.flight_number) {
+            <mat-card class="mission-card-shell">
+              <div class="mission-card-main">
+                <div class="patch-shell">
+                  @if (shouldShowListPatch(missionCard)) {
+                    <img
+                      [src]="getListPatchUrl(missionCard)"
+                      [alt]="missionCard.mission_name + ' patch'"
+                      (error)="hidePatchImage(getListPatchUrl(missionCard))"
+                    />
+                  } @else {
+                    <div class="patch-fallback-shell">
+                      <span>#{{ missionCard.flight_number }}</span>
+                      <small>{{ missionCard.launch_year }}</small>
+                    </div>
+                  }
+                </div>
+
+                <div class="mission-copy-shell">
+                  <div class="mission-title-row">
+                    <div class="mission-title-stack">
+                      <h3>{{ missionCard.mission_name }}</h3>
+                      <p class="flight-tag">
+                        Flight #{{ missionCard.flight_number }} |
+                        {{ missionCard.rocket.rocket_name }}
+                      </p>
+                    </div>
+
+                    @switch (missionCard.launch_success) {
+                      @case (true) {
+                        <span class="status-pill-shell success-pill-shell">Success</span>
+                      }
+                      @case (false) {
+                        <span class="status-pill-shell failed-pill-shell">Failed</span>
+                      }
+                      @default {
+                        <span class="status-pill-shell upcoming-pill-shell">Upcoming</span>
+                      }
+                    }
+                  </div>
+
+                  <p class="launch-date">
+                    Launch Year {{ missionCard.launch_year }} |
+                    {{ missionCard.launch_date_utc | date: 'mediumDate' }}
+                  </p>
+
+                  <p class="mission-copy">
+                    {{ missionCard.details | missionText: 220 }}
+                  </p>
+
+                  <div class="mission-meta-row">
+                    <span>Rocket Type: {{ missionCard.rocket.rocket_type }}</span>
+                    <span>Launch Site: {{ missionCard.launch_site.site_name }}</span>
+                  </div>
+
+                  <div class="mission-footer-row">
+                    <div class="link-row-shell">
+                      @for (infoLink of buildLinkSet(missionCard); track infoLink.label) {
+                        <a
+                          mat-stroked-button
+                          [href]="infoLink.url"
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          {{ infoLink.label }}
+                        </a>
+                      }
+                    </div>
+
+                    <a
+                      mat-flat-button
+                      [routerLink]="['/missions', missionCard.flight_number]"
+                    >
+                      View Details
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </mat-card>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</section>

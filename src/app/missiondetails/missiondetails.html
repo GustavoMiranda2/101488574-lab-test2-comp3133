@@ -1,0 +1,118 @@
+<!-- Name: Gustavo Miranda -->
+<!-- StudentID: 101488574 -->
+
+<section class="details-page-shell">
+  <a mat-stroked-button routerLink="/" class="back-link-shell">
+    Back to Mission List
+  </a>
+
+  @if (busyState()) {
+    <div class="details-state-shell">
+      <mat-spinner diameter="54"></mat-spinner>
+      <p>Loading mission details...</p>
+    </div>
+  } @else if (pageIssue()) {
+    <mat-card class="details-state-shell error-shell">
+      <h3>Mission details unavailable</h3>
+      <p>{{ pageIssue() }}</p>
+    </mat-card>
+  } @else if (missionSpotlight(); as missionCard) {
+    <mat-card class="details-card-shell">
+      <h2 class="details-page-title">SpaceX Mission Details</h2>
+
+      <div class="details-top-shell">
+        <div class="patch-shell">
+          @if (shouldShowDetailPatch()) {
+            <img
+              [src]="detailPatchUrl()"
+              [alt]="missionCard.mission_name + ' patch'"
+              (error)="hideDetailPatch()"
+            />
+          } @else {
+            <div class="patch-fallback-shell">
+              <span>#{{ missionCard.flight_number }}</span>
+              <small>{{ missionCard.launch_year }}</small>
+            </div>
+          }
+        </div>
+
+        <div class="details-copy-shell">
+          <p class="flight-tag">Flight #{{ missionCard.flight_number }}</p>
+          <h3>{{ missionCard.mission_name }}</h3>
+          <p class="launch-date">
+            {{ missionCard.launch_date_utc | date: 'fullDate' }}
+          </p>
+
+          <div class="fact-grid-shell">
+            <div class="fact-item-shell">
+              <span>Name</span>
+              <strong>{{ missionCard.mission_name }}</strong>
+            </div>
+            <div class="fact-item-shell">
+              <span>Launch Year</span>
+              <strong>{{ missionCard.launch_year }}</strong>
+            </div>
+            <div class="fact-item-shell">
+              <span>Rocket</span>
+              <strong>{{ missionCard.rocket.rocket_name }}</strong>
+            </div>
+            <div class="fact-item-shell">
+              <span>Rocket Type</span>
+              <strong>{{ missionCard.rocket.rocket_type }}</strong>
+            </div>
+            <div class="fact-item-shell">
+              <span>Launch Site</span>
+              <strong>{{ missionCard.launch_site.site_name_long }}</strong>
+            </div>
+            <div class="fact-item-shell">
+              <span>Status</span>
+              @switch (missionCard.launch_success) {
+                @case (true) {
+                  <strong>Successful Launch</strong>
+                }
+                @case (false) {
+                  <strong>Failed Launch</strong>
+                }
+                @default {
+                  <strong>Upcoming Mission</strong>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <section class="overview-shell">
+        <p class="section-kicker">Launch Details</p>
+        <p class="overview-copy">
+          {{ missionCard.details | missionText: 520 }}
+        </p>
+
+        @if (missionCard.launch_failure_details?.reason) {
+          <div class="failure-note-shell">
+            <strong>Failure note:</strong>
+            {{ missionCard.launch_failure_details?.reason }}
+          </div>
+        }
+      </section>
+
+      <section class="link-panel-shell">
+        <p class="section-kicker">More Info On Launch Details</p>
+        <div class="link-grid-shell">
+          @for (infoLink of resourceLinks(); track infoLink.label) {
+            <a
+              mat-flat-button
+              [href]="infoLink.url"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ infoLink.label }}
+            </a>
+          }
+        </div>
+      </section>
+    </mat-card>
+  }
+</section>

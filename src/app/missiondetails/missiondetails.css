@@ -1,0 +1,198 @@
+/* Name: Gustavo Miranda */
+/* StudentID: 101488574 */
+
+:host {
+  display: block;
+}
+
+.details-page-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.back-link-shell {
+  justify-self: start;
+}
+
+.details-state-shell {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1.2rem;
+  border: 1px solid #dac4f7;
+  border-radius: 18px;
+  background: #fcf8ff;
+  color: #351556;
+}
+
+.error-shell {
+  justify-items: start;
+}
+
+.details-card-shell {
+  display: grid;
+  gap: 1.15rem;
+  padding: 1.6rem;
+  border: 1px solid #d7bfff;
+  border-radius: 18px;
+  background: #fff8ff;
+  color: #311550;
+  box-shadow: 0 14px 30px rgba(121, 86, 171, 0.1);
+}
+
+.details-page-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+}
+
+.details-top-shell {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.details-copy-shell {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.details-copy-shell h3 {
+  margin: 0;
+  color: #d16c8b;
+  font-size: 1.45rem;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.flight-tag,
+.launch-date {
+  margin: 0;
+}
+
+.flight-tag,
+.section-kicker {
+  color: #8b61c0;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.launch-date {
+  color: #6d4f97;
+}
+
+.patch-shell {
+  width: 180px;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #d8c1f6;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.patch-shell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.8rem;
+}
+
+.patch-fallback-shell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 0.2rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #5e3790;
+  background: #f7eeff;
+}
+
+.patch-fallback-shell small {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.fact-grid-shell {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.overview-shell,
+.link-panel-shell {
+  padding: 1.25rem;
+  border: 1px solid #e3d2fb;
+  border-radius: 16px;
+  background: #fdf9ff;
+}
+
+.overview-copy {
+  margin: 0.4rem 0 0;
+  color: #41255f;
+  line-height: 1.7;
+}
+
+.failure-note-shell {
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  background: #ffe6ef;
+  color: #973d60;
+}
+
+.fact-item-shell {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #e3d2fb;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.fact-item-shell span {
+  color: #986fbf;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.fact-item-shell strong {
+  color: #341553;
+}
+
+.link-grid-shell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.45rem;
+}
+
+.link-grid-shell a[mat-flat-button] {
+  color: #2c1148;
+  background: #ead6ff;
+}
+
+@media (max-width: 860px) {
+  .details-top-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-grid-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .details-page-title {
+    font-size: 1.6rem;
+  }
+
+  .patch-shell {
+    width: 140px;
+    height: 140px;
+  }
+}

@@ -1,0 +1,73 @@
+/* Name: Gustavo Miranda */
+/* StudentID: 101488574 */
+
+:host {
+  display: block;
+}
+
+.cosmic-shell {
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.top-bar-shell {
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #d5b8ff;
+  border-radius: 20px;
+  background: #f7efff;
+  color: #311550;
+  box-shadow: 0 10px 30px rgba(118, 82, 170, 0.12);
+}
+
+.title-stack-shell h1 {
+  margin: 0.15rem 0 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero-kicker,
+.student-line {
+  margin: 0;
+}
+
+.hero-kicker {
+  color: #7f51be;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.student-line {
+  margin-top: 0.5rem;
+  color: #684492;
+}
+
+.home-link-shell {
+  flex-shrink: 0;
+}
+
+.page-shell {
+  margin-top: 1rem;
+}
+
+@media (max-width: 720px) {
+  .cosmic-shell {
+    padding: 1rem;
+  }
+
+  .top-bar-shell {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .home-link-shell {
+    width: 100%;
+  }
+}

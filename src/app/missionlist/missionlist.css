@@ -1,0 +1,295 @@
+/* Name: Gustavo Miranda */
+/* StudentID: 101488574 */
+
+:host {
+  display: block;
+}
+
+.mission-page-shell {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.page-intro-shell {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid #d7bfff;
+  border-radius: 18px;
+  background: #fcf8ff;
+  box-shadow: 0 12px 28px rgba(121, 86, 171, 0.08);
+}
+
+.page-intro-shell h2 {
+  margin: 0;
+  color: #351556;
+  font-size: 2rem;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.page-intro-shell p {
+  margin: 0.55rem 0 0;
+  color: #6e4e98;
+  line-height: 1.55;
+}
+
+.mission-layout-shell {
+  display: grid;
+  grid-template-columns: minmax(255px, 300px) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.mission-sidebar-shell {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.mission-results-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.search-card-shell {
+  padding: 1.15rem;
+  border: 1px solid #d7bfff;
+  border-radius: 18px;
+  background: #fcf8ff;
+  color: #32124f;
+  box-shadow: 0 12px 28px rgba(121, 86, 171, 0.08);
+}
+
+.panel-kicker {
+  margin: 0 0 0.35rem;
+  color: #8b61c0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.search-card-shell h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.search-field {
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+.summary-strip-shell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.summary-strip-shell span {
+  padding: 0.7rem 0.95rem;
+  border: 1px solid #dcc8f6;
+  border-radius: 999px;
+  background: #f8f1ff;
+  color: #5f3d87;
+  font-size: 0.92rem;
+}
+
+.state-panel-shell {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  border: 1px solid #dac4f7;
+  border-radius: 18px;
+  background: #fcf8ff;
+  color: #351556;
+}
+
+.error-panel-shell,
+.empty-panel-shell {
+  justify-items: start;
+}
+
+.error-panel-shell h3,
+.empty-panel-shell h3 {
+  margin: 0;
+}
+
+.error-panel-shell p,
+.empty-panel-shell p {
+  margin: 0.25rem 0 0;
+  color: #6e4e98;
+}
+
+.mission-list-shell {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.mission-card-shell {
+  padding: 1rem 1.1rem;
+  border: 1px solid #c8adf0;
+  border-radius: 14px;
+  background: #ecd7ff;
+  color: #2f154a;
+  box-shadow: 0 10px 24px rgba(121, 86, 171, 0.1);
+}
+
+.mission-card-main {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.patch-shell {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fffdfd;
+  border: 1px solid #cfb7f1;
+}
+
+.patch-shell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.45rem;
+}
+
+.patch-fallback-shell {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 0.15rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #5e3790;
+  background: #f7eeff;
+}
+
+.patch-fallback-shell small {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.mission-copy-shell {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.mission-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.mission-title-stack h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.flight-tag,
+.launch-date {
+  margin: 0;
+}
+
+.flight-tag {
+  margin-top: 0.28rem;
+  color: #6f4a9f;
+  font-size: 0.88rem;
+}
+
+.launch-date {
+  color: #5d4383;
+  font-size: 0.95rem;
+}
+
+.status-pill-shell {
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.success-pill-shell {
+  background: #daf7ea;
+  color: #23754d;
+}
+
+.failed-pill-shell {
+  background: #ffe1eb;
+  color: #a33c60;
+}
+
+.upcoming-pill-shell {
+  background: #fff1cf;
+  color: #8a6516;
+}
+
+.mission-copy {
+  margin: 0;
+  color: #3f245f;
+  line-height: 1.5;
+}
+
+.mission-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  color: #67468f;
+  font-size: 0.92rem;
+}
+
+.mission-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.link-row-shell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mission-footer-row a[mat-flat-button] {
+  color: #2c1148;
+  background: #ffffff;
+}
+
+@media (max-width: 920px) {
+  .mission-layout-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .page-intro-shell h2 {
+    font-size: 1.6rem;
+  }
+
+  .mission-card-main {
+    grid-template-columns: 1fr;
+  }
+
+  .patch-shell {
+    width: 76px;
+    height: 76px;
+  }
+
+  .mission-title-row {
+    flex-direction: column;
+  }
+
+  .mission-footer-row {
+    align-items: stretch;
+  }
+}

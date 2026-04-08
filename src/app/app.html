@@ -1,0 +1,22 @@
+<!-- Name: Gustavo Miranda -->
+<!-- StudentID: 101488574 -->
+
+<div class="cosmic-shell">
+  <mat-toolbar class="top-bar-shell">
+    <div class="title-stack-shell">
+      <p class="hero-kicker">SpaceX Mission Theme</p>
+      <h1>{{ pageTitle() }}</h1>
+      <p class="student-line">
+        {{ studentName }} - Student ID {{ studentId }}
+      </p>
+    </div>
+
+    <a mat-stroked-button routerLink="/" class="home-link-shell">
+      Mission List
+    </a>
+  </mat-toolbar>
+
+  <main class="page-shell">
+    <router-outlet></router-outlet>
+  </main>
+</div>
